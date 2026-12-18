@@ -11,32 +11,59 @@ function loadHistory() {
   }
 }
 
-async function fetchClosedCandles(interval, limit = 10) {
-  const url = `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${interval}&limit=${limit}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Binance ${interval} error: ${res.status}`);
-  const data = await res.json();
-  // Drop the last item because it is the still-open candle
-  return data.slice(0, -1).map((c) => ({
-    openTime: c[0],
-    closeTime: c[6],
-    open: parseFloat(c[1]),
-    high: parseFloat(c[2]),
-    low: parseFloat(c[3]),
-    close: parseFloat(c[4]),
-    volume: parseFloat(c[5]),
-    direction: parseFloat(c[4]) >= parseFloat(c[1]) ? 'UP' : 'DOWN',
-    delta: Number((parseFloat(c[4]) - parseFloat(c[1])).toFixed(2)),
-    timeUTC: new Date(c[0]).toISOString().slice(11, 16) + '-' + new Date(c[6] + 1).toISOString().slice(11, 16) + ' UTC'
-  }));
+async function fetchClosedCandles(granularitySec, bucketMs, keepCount = 12) {
+  const url = `https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${granularitySec}`;
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'btc-5m-logger/1.0' }
+  });
+  if (!res.ok) throw new Error(`Coinbase ${granularitySec}s HTTP ${res.status}`);
+
+  const rows = await res.json();
+  if (!Array.isArray(rows)) throw new Error('Unexpected Coinbase candle response');
+
+  const nowMs = Date.now();
+
+  // Coinbase returns [timeSec, low, high, open, close, volume] (usually newest first)
+  return rows
+    .map((c) => {
+      const openTime = Number(c[0]) * 1000;
+      const closeTime = openTime + bucketMs - 1;
+      const open = Number(c[3]);
+      const close = Number(c[4]);
+      return {
+        openTime,
+        closeTime,
+        open,
+        high: Number(c[2]),
+        low: Number(c[1]),
+        close,
+        volume: Number(c[5]),
+        direction: close >= open ? 'UP' : 'DOWN',
+        delta: Number((close - open).toFixed(2)),
+        timeUTC:
+          new Date(openTime).toISOString().slice(11, 16) +
+          '-' +
+          new Date(openTime + bucketMs).toISOString().slice(11, 16) +
+          ' UTC'
+      };
+    })
+    // Keep only fully closed candles
+    .filter((c) => c.closeTime < nowMs)
+    .sort((a, b) => a.openTime - b.openTime)
+    .slice(-keepCount);
 }
 
 async function main() {
   const history = loadHistory();
 
-  for (const [key, interval] of [['m5', '5m'], ['m15', '15m']]) {
+  const configs = [
+    ['m5', 300, 5 * 60 * 1000],
+    ['m15', 900, 15 * 60 * 1000]
+  ];
+
+  for (const [key, granularity, bucketMs] of configs) {
     const existingTimes = new Set(history[key].map((r) => r.openTime));
-    const candles = await fetchClosedCandles(interval, 12);
+    const candles = await fetchClosedCandles(granularity, bucketMs, 12);
 
     let added = 0;
     for (const c of candles) {
@@ -46,12 +73,11 @@ async function main() {
       }
     }
 
-    // Keep newest 500 windows sorted oldest -> newest
     history[key].sort((a, b) => a.openTime - b.openTime);
     if (history[key].length > 500) {
       history[key] = history[key].slice(-500);
     }
-    console.log(`${interval}: added ${added} new closed windows (total: ${history[key].length})`);
+    console.log(`${key}: added ${added} new closed windows (total: ${history[key].length})`);
   }
 
   history.lastUpdated = new Date().toISOString();
