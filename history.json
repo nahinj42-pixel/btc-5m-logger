@@ -1,102 +1,6 @@
 {
   "m5": [
     {
-      "openTime": 1798233900000,
-      "closeTime": 1798234199999,
-      "open": 49481.86,
-      "high": 49797.04,
-      "low": 49453.24,
-      "close": 49699.4,
-      "volume": 130.36726861,
-      "direction": "UP",
-      "delta": 217.54,
-      "timeUTC": "21:25-21:30 UTC"
-    },
-    {
-      "openTime": 1798234200000,
-      "closeTime": 1798234499999,
-      "open": 49699.2,
-      "high": 49810,
-      "low": 49619.67,
-      "close": 49746.44,
-      "volume": 43.47520467,
-      "direction": "UP",
-      "delta": 47.24,
-      "timeUTC": "21:30-21:35 UTC"
-    },
-    {
-      "openTime": 1798234500000,
-      "closeTime": 1798234799999,
-      "open": 49746.44,
-      "high": 50038.12,
-      "low": 49686.4,
-      "close": 49939.72,
-      "volume": 86.60700132,
-      "direction": "UP",
-      "delta": 193.28,
-      "timeUTC": "21:35-21:40 UTC"
-    },
-    {
-      "openTime": 1798234800000,
-      "closeTime": 1798235099999,
-      "open": 49939.71,
-      "high": 49970.22,
-      "low": 49748.5,
-      "close": 49765.38,
-      "volume": 73.78360051,
-      "direction": "DOWN",
-      "delta": -174.33,
-      "timeUTC": "21:40-21:45 UTC"
-    },
-    {
-      "openTime": 1798235100000,
-      "closeTime": 1798235399999,
-      "open": 49764.43,
-      "high": 49764.43,
-      "low": 49660.04,
-      "close": 49737.87,
-      "volume": 31.36489984,
-      "direction": "DOWN",
-      "delta": -26.56,
-      "timeUTC": "21:45-21:50 UTC"
-    },
-    {
-      "openTime": 1798235400000,
-      "closeTime": 1798235699999,
-      "open": 49737.87,
-      "high": 49779.58,
-      "low": 49620.05,
-      "close": 49661.99,
-      "volume": 22.72706233,
-      "direction": "DOWN",
-      "delta": -75.88,
-      "timeUTC": "21:50-21:55 UTC"
-    },
-    {
-      "openTime": 1798235700000,
-      "closeTime": 1798235999999,
-      "open": 49661.99,
-      "high": 49808.21,
-      "low": 49625.8,
-      "close": 49780.92,
-      "volume": 38.52162153,
-      "direction": "UP",
-      "delta": 118.93,
-      "timeUTC": "21:55-22:00 UTC"
-    },
-    {
-      "openTime": 1798236000000,
-      "closeTime": 1798236299999,
-      "open": 49780.92,
-      "high": 50239.86,
-      "low": 49750,
-      "close": 50028.55,
-      "volume": 144.40991426,
-      "direction": "UP",
-      "delta": 247.63,
-      "timeUTC": "22:00-22:05 UTC"
-    },
-    {
       "openTime": 1798236300000,
       "closeTime": 1798236599999,
       "open": 50025.91,
@@ -5999,45 +5903,105 @@
       "direction": "DOWN",
       "delta": -8.63,
       "timeUTC": "15:05-15:10 UTC"
+    },
+    {
+      "openTime": 1798384200000,
+      "closeTime": 1798384499999,
+      "open": 49784.01,
+      "high": 49816.04,
+      "low": 49732.7,
+      "close": 49812.38,
+      "volume": 20.81919639,
+      "direction": "UP",
+      "delta": 28.37,
+      "timeUTC": "15:10-15:15 UTC"
+    },
+    {
+      "openTime": 1798384500000,
+      "closeTime": 1798384799999,
+      "open": 49812.38,
+      "high": 49893.55,
+      "low": 49797.79,
+      "close": 49851.66,
+      "volume": 10.26874176,
+      "direction": "UP",
+      "delta": 39.28,
+      "timeUTC": "15:15-15:20 UTC"
+    },
+    {
+      "openTime": 1798384800000,
+      "closeTime": 1798385099999,
+      "open": 49851.66,
+      "high": 49907.96,
+      "low": 49808.92,
+      "close": 49900.49,
+      "volume": 15.14820379,
+      "direction": "UP",
+      "delta": 48.83,
+      "timeUTC": "15:20-15:25 UTC"
+    },
+    {
+      "openTime": 1798385100000,
+      "closeTime": 1798385399999,
+      "open": 49900.48,
+      "high": 49955,
+      "low": 49884.4,
+      "close": 49921.75,
+      "volume": 12.47153095,
+      "direction": "UP",
+      "delta": 21.27,
+      "timeUTC": "15:25-15:30 UTC"
+    },
+    {
+      "openTime": 1798385400000,
+      "closeTime": 1798385699999,
+      "open": 49922.03,
+      "high": 49954.44,
+      "low": 49893.97,
+      "close": 49938.09,
+      "volume": 11.11630751,
+      "direction": "UP",
+      "delta": 16.06,
+      "timeUTC": "15:30-15:35 UTC"
+    },
+    {
+      "openTime": 1798385700000,
+      "closeTime": 1798385999999,
+      "open": 49938.09,
+      "high": 49946.54,
+      "low": 49851.4,
+      "close": 49854.35,
+      "volume": 14.8838228,
+      "direction": "DOWN",
+      "delta": -83.74,
+      "timeUTC": "15:35-15:40 UTC"
+    },
+    {
+      "openTime": 1798386000000,
+      "closeTime": 1798386299999,
+      "open": 49854.35,
+      "high": 49905.21,
+      "low": 49852.53,
+      "close": 49868.93,
+      "volume": 17.34823452,
+      "direction": "UP",
+      "delta": 14.58,
+      "timeUTC": "15:40-15:45 UTC"
+    },
+    {
+      "openTime": 1798386300000,
+      "closeTime": 1798386599999,
+      "open": 49868.94,
+      "high": 49907.79,
+      "low": 49854.88,
+      "close": 49902.02,
+      "volume": 6.34654534,
+      "direction": "UP",
+      "delta": 33.08,
+      "timeUTC": "15:45-15:50 UTC"
     }
   ],
   "m15": [
-    {
-      "openTime": 1797933600000,
-      "closeTime": 1797934499999,
-      "open": 45322.99,
-      "high": 45380.85,
-      "low": 45301.73,
-      "close": 45337.96,
-      "volume": 25.65456714,
-      "direction": "UP",
-      "delta": 14.97,
-      "timeUTC": "10:00-10:15 UTC"
-    },
-    {
-      "openTime": 1797934500000,
-      "closeTime": 1797935399999,
-      "open": 45338,
-      "high": 45443.99,
-      "low": 45239.58,
-      "close": 45443.99,
-      "volume": 48.06900376,
-      "direction": "UP",
-      "delta": 105.99,
-      "timeUTC": "10:15-10:30 UTC"
-    },
-    {
-      "openTime": 1797935400000,
-      "closeTime": 1797936299999,
-      "open": 45444.82,
-      "high": 45693.55,
-      "low": 45383.41,
-      "close": 45537.27,
-      "volume": 94.73081729,
-      "direction": "UP",
-      "delta": 92.45,
-      "timeUTC": "10:30-10:45 UTC"
-    },
     {
       "openTime": 1797936300000,
       "closeTime": 1797937199999,
@@ -12001,7 +11965,43 @@
       "direction": "DOWN",
       "delta": -63.91,
       "timeUTC": "14:45-15:00 UTC"
+    },
+    {
+      "openTime": 1798383600000,
+      "closeTime": 1798384499999,
+      "open": 49811.43,
+      "high": 49825.86,
+      "low": 49732.7,
+      "close": 49812.38,
+      "volume": 39.36006125,
+      "direction": "UP",
+      "delta": 0.95,
+      "timeUTC": "15:00-15:15 UTC"
+    },
+    {
+      "openTime": 1798384500000,
+      "closeTime": 1798385399999,
+      "open": 49812.38,
+      "high": 49955,
+      "low": 49797.79,
+      "close": 49921.75,
+      "volume": 37.8884765,
+      "direction": "UP",
+      "delta": 109.37,
+      "timeUTC": "15:15-15:30 UTC"
+    },
+    {
+      "openTime": 1798385400000,
+      "closeTime": 1798386299999,
+      "open": 49922.03,
+      "high": 49954.44,
+      "low": 49851.4,
+      "close": 49868.93,
+      "volume": 43.34836483,
+      "direction": "DOWN",
+      "delta": -53.1,
+      "timeUTC": "15:30-15:45 UTC"
     }
   ],
-  "lastUpdated": "2026-12-27T15:14:43.549Z"
+  "lastUpdated": "2026-12-27T15:53:05.564Z"
 }
